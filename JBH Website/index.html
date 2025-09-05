@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Johnny Be Happy — Pressure Washing</title>
+  <meta name="description" content="Pressure washing on the Far South Coast NSW. Driveways, patios, paths & more. Quick, Quality Work Guaranteed." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --teal:#0aa6c8;
+      --teal-dark:#0987a3;
+      --ink:#0f172a;
+      --muted:#475569;
+      --bg:#ffffff;
+      --chip:#edf7fb;
+      --shadow:0 10px 30px rgba(2, 12, 27, .08);
+      --ring: rgba(10,166,200,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:var(--teal);text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%;height:auto}
+
+    /* Top bar (header stays teal) */
+    .topbar{background:var(--teal);color:#fff;position:sticky;top:0;z-index:10;text-align:center;padding:12px 16px;font-weight:600}
+    .topbar a{color:#fff}
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:28px 16px}
+    .section{padding:28px 0}
+    .divider{height:1px;background:linear-gradient(90deg, transparent, rgba(15,23,42,.08), transparent); margin:12px 0 24px}
+
+    /* HERO */
+    .hero-wrap{position:relative;background:#fff;overflow:hidden}
+    .hero-bg{position:absolute; inset:0; pointer-events:none; opacity:.18; background: url('hero.jpg') center/cover no-repeat;}
+    .hero-wrap::after{content:""; position:absolute; inset:-30% -10% auto -10%; height:70%;
+      background: radial-gradient(1200px 600px at 10% 0%, rgba(10,166,200,.10), transparent 60%);
+      pointer-events:none;}
+    .hero{position:relative; display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center}
+    .hero h1{margin:0 0 8px; font-size:28px}
+    .slogan{font-size:18px; line-height:1.6; color:var(--ink)}
+    .cta-phone{font-size:18px; margin-top:10px}
+    .cta-phone a{color:var(--teal-dark); font-weight:700}
+    .ribbon{display:inline-block; background:var(--chip); border:1px solid #d7eef6; color:var(--teal-dark); padding:6px 12px; border-radius:999px; font-weight:600; font-size:13px}
+    .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .perk{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px;box-shadow:var(--shadow)}
+    .perk svg{flex:0 0 20px}
+    .muted{color:var(--muted)}
+
+    /* Cards & Buttons */
+    .card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+    .btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);transform:translateY(0);transition:transform .12s ease}
+    .btn:hover{background:var(--teal-dark);transform:translateY(-1px)}
+    .chip{display:inline-block;padding:6px 12px;background:var(--chip);border-radius:999px;border:1px solid #d7eef6;font-size:12px;color:var(--muted)}
+
+    /* Thumbs / Lightbox (kept from your file) */
+    .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .thumbs .item{position:relative;border-radius:10px;overflow:hidden}
+    .thumbs img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .25s}
+    .thumbs .item:hover img{transform:scale(1.03)}
+    .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;align-items:center;justify-content:center;padding:24px}
+    .lightbox img{max-width:92%;max-height:92%;border-radius:12px}
+    .lightbox:target{display:flex}
+
+    /* Forms */
+    label{display:block;margin:8px 0 4px;font-weight:600}
+    input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #d1d5db;font-size:14px}
+    input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px var(--ring)}
+
+    /* Estimator */
+    .est-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .est-grid .full{grid-column:1/-1}
+    .est-note{color:var(--muted);font-size:14px;margin-top:8px}
+    .est-total{font-size:28px;font-weight:700;color:var(--teal-dark);margin:10px 0}
+    .est-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+
+    /* Testimonials */
+    .testis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .quote{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px;box-shadow:var(--shadow);font-size:14px}
+    .quote strong{display:block;margin-top:8px}
+
+    /* FAQ */
+    details{border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff;box-shadow:var(--shadow)}
+    summary{cursor:pointer;font-weight:700;color:var(--ink)}
+    summary::-webkit-details-marker{display:none}
+
+    /* Footer */
+    footer{background:var(--teal);color:#fff}
+    footer .wrap{max-width:1100px;margin:0 auto;padding:24px 16px}
+    footer a{color:#fff;text-decoration:underline}
+
+    /* ---- BEFORE/AFTER SLIDERS (clean, single source of truth) ---- */
+    .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:1rem}
+    .ba{display:flex;flex-direction:column;align-items:center}
+    .ba-wrap{
+      position:relative; width:100%; aspect-ratio:3/4; overflow:hidden;
+      border:1px solid #e5e7eb; border-radius:16px; box-shadow:0 10px 30px rgba(2,6,23,.08);
+      --pos:50%; /* slider position (0–100%) */
+    }
+    .ba-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+    /* Reveal AFTER from left->right, controlled by --pos */
+    .ba-after{clip-path: inset(0 calc(100% - var(--pos)) 0 0); transition: clip-path .12s ease-out}
+    .ba-slider{width:100%; margin-top:12px}
+    .ba-hint{color:#6b7280; font-size:.95rem; margin:.25rem 0 0}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.perks{grid-template-columns:1fr}}
+    @media (max-width:768px){.ba-grid{grid-template-columns:1fr}}
+    @media (max-width:900px){
+      .thumbs{grid-template-columns:repeat(3,1fr)}
+      .est-grid{grid-template-columns:1fr 1fr}
+      .testis{grid-template-columns:1fr}
+    }
+
+<style>
+  /* Make FAQ text easier to read */
+  details {
+    font-size: 18px; /* base size for questions */
+  }
+  details summary {
+    font-size: 20px; /* question heading */
+  }
+  details .est-note {
+    font-size: 18px; /* answer text */
+    line-height: 1.6; /* more breathing room */
+  }
+</style>
+
+  </style>
+
+-----------------------------------------------------
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="topbar">
+    Call us on <a href="tel:0428853726">0428 853 726</a> for a quote
+  </div>
+
+  <!-- HERO -->
+  <section class="section hero-wrap">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero">
+      <div><img src="logo.png" alt="Johnny Be Happy — Pressure Washing logo" /></div>
+      <div>
+        <span class="ribbon">From $150 · Complete Pressure Washing Service</span>
+        <h1>Pressure washing for driveways, Patios, Paths</h1>
+        <p class="slogan">Based in Mossy Point, NSW • Local, reliable, fully insured</p>
+        <p class="cta-phone">
+          Contact us on <a href="tel:0428853726">0428 853 726</a>
+          or <a href="mailto:happy@johnnybehappy.com.au">happy@johnnybehappy.com.au</a> for a free quote
+        </p>
+        <div class="divider"></div>
+        <p style="margin:0 0 10px; font-size:16px; line-height:1.6"><strong>Who we Service?</strong></p>
+        <div class="perks">
+          <div class="perk">
+            <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="var(--teal)" stroke-width="2"/><path d="M7 12l3 3 7-7" stroke="var(--teal-dark)" stroke-width="2" fill="none"/></svg>
+            <div><strong>Proud Homeowners</strong><br><span class="muted">For those that care about looking good</span></div>
+          </div>
+          <div class="perk">
+            <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="var(--teal)" stroke-width="2"/><path d="M7 12l3 3 7-7" stroke="var(--teal-dark)" stroke-width="2" fill="none"/></svg>
+            <div><strong>House Sellers</strong><br><span class="muted">First impressions sell houses.</span></div>
+          </div>
+          <div class="perk">
+            <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="var(--teal)" stroke-width="2"/><path d="M7 12l3 3 7-7" stroke="var(--teal-dark)" stroke-width="2" fill="none"/></svg>
+            <div><strong>Real Estate</strong><br><span class="muted">One Call, one company, fast reliable turnarounds.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ESTIMATOR -->
+  <section class="section">
+    <div class="container">
+      <h2 style="margin:0 0 16px">Instant Estimate</h2>
+      <div class="card">
+        <div class="est-grid">
+          <div><label for="len">Length (m)</label><input id="len" type="number" min="0" step="0.1" placeholder="e.g. 6"></div>
+          <div><label for="wid">Width (m)</label><input id="wid" type="number" min="0" step="0.1" placeholder="e.g. 5"></div>
+          <div><label for="area">Area (m²)</label><input id="area" type="number" min="0" step="0.1" placeholder="auto" readonly></div>
+          <div class="full">
+            <div>Rate: <strong>$5.00 per m²</strong> • Minimum charge: <strong>$150</strong></div>
+            <div id="estTotal" class="est-total">Estimated Price: —</div>
+            <div id="estMsg" class="est-note"></div>
+            <div class="est-cta"><a class="btn" href="#" id="callBtn">Call for a quote or book</a></div>
+            <div class="included-box">
+              <h3>What’s included</h3>
+              <p>We don’t just blast it and go — every job includes a pre-clean treatment to kill algae and loosen grime, a deep pressure wash, and a post-treatment that protects and keeps your surface looking fresh for longer. We’re only happy when you’re happy, and we’ll always work with you to make sure the result meets your expectations.</p>
+            </div>
+          </div>
+        </div>
+        <div class="est-note">* Price is for a standard clean. Oil stains, heavy soiling or special treatments may incur additional costs after site inspection.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Book Modal -->
+  <div id="callModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>📞 Call Us Now!</h2>
+      <p style="font-size:28px; font-weight:bold; margin:20px 0;">
+        <a href="tel:0428853726" style="color:#007BFF; text-decoration:none;">0428 853 726</a>
+      </p>
+      <p>Available 7 days a week for bookings and enquiries.</p>
+    </div>
+  </div>
+
+  <style>
+    /* Modal + included box overrides from your file */
+    .included-box{margin-top:14px;padding:12px 14px;border-left:4px solid #28a745;background:#f7f9fb;border-radius:6px}
+    .included-box h3{margin:0 0 6px;font-size:18px}
+    .included-box p{margin:0;line-height:1.45}
+    .modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.6);justify-content:center;align-items:center}
+    .modal-content{background-color:#fff;padding:20px;border-radius:8px;max-width:400px;width:90%;text-align:center;box-shadow:0px 5px 15px rgba(0,0,0,0.3);animation:fadeIn .3s ease}
+    .close{color:#aaa;float:right;font-size:28px;cursor:pointer}
+    .close:hover{color:#000}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="testis">
+        <div class="quote">“Driveway looks brand new. Quick, polite, zero mess.”<strong>— Sarah, Moruya</strong></div>
+        <div class="quote">“On time and professional. Will book again after winter.”<strong>— Daniel, Broulee</strong></div>
+        <div class="quote">“Great price, super tidy. Highly recommend.”<strong>— Kelly, Batemans Bay</strong></div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- BEFORE & AFTER (fixed) -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2>Before & After</h2>
+      <p class="ba-hint">Slide each image to see the transformation.</p>
+
+      <div class="ba-grid">
+        <!-- Slider 1 -->
+        <div class="ba">
+          <div class="ba-wrap" style="--pos:50%">
+            <img class="ba-img" src="after.jpg" alt="after image 1">
+            <img class="ba-img ba-after" src="before.jpg" alt="Before image 1">
+          </div>
+          <input class="ba-slider" type="range" min="0" max="100" value="50" aria-label="Before/after slider 1" />
+        </div>
+
+        <!-- Slider 2 -->
+        <div class="ba">
+          <div class="ba-wrap" style="--pos:50%">
+            <img class="ba-img" src="after2.png" alt="After image 2">
+            <img class="ba-img ba-after" src="before2.png" alt="Before image 2">
+          </div>
+          <input class="ba-slider" type="range" min="0" max="100" value="50" aria-label="Before/after slider 2" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+<div style="max-width:800px; margin:auto;">
+  <iframe width="100%" height="450"
+    src="https://youtu.be/rgANQcPaPBw"
+    title="Pressure Washing Demo"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div style="max-width:800px; margin:auto;">
+  <iframe width="100%" height="450"
+    src="https://youtu.be/6UnLG2AgJgY"
+    title="Pressure Washing Demo"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
+
+
+<!-- BOOK YOUR JOB FORM -->
+  <style>
+    .booking-form{max-width:500px;margin:20px auto;padding:20px;background:#f9f9f9;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);font-family:Arial, sans-serif}
+    .booking-form h2{text-align:center;color:#333;margin-bottom:20px}
+    .booking-form label{font-weight:bold;margin-top:10px;display:block}
+    .booking-form input,.booking-form select,.booking-form textarea{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:6px;font-size:14px}
+    .booking-form button{width:100%;padding:12px;margin-top:15px;background-color:#0077cc;color:#fff;font-size:16px;border:none;border-radius:6px;cursor:pointer;transition:background-color .3s}
+    .booking-form button:hover{background-color:#005fa3}
+  </style>
+
+ <form class="booking-form" action="https://formsubmit.co/happy@johnnybehappy.com.au" method="POST">
+  <!-- FormSubmit options -->
+  <input type="hidden" name="_subject" value="New Booking Request from Website">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <!-- Redirect after submit (optional): change this to your own thank-you page URL -->
+  <input type="hidden" name="_next" value="https://your-domain.com/thanks.html">
+  <!-- Honeypot to catch bots -->
+  <input type="text" name="_honey" style="display:none">
+
+  <h2>Book Your Job or Quote Request</h2>
+
+  <label for="name">Full Name</label>
+  <input type="text" id="name" name="Name" required>
+
+  <label for="email">Email</label>
+  <input type="email" id="email" name="Email" required>
+
+  <label for="phone">Phone</label>
+  <input type="tel" id="phone" name="Phone" required>
+
+  <label for="address">Job Address</label>
+  <input type="text" id="address" name="Address" required>
+
+  <label for="jobtype">Job Type</label>
+  <select id="jobtype" name="Job Type" required>
+    <option value="">-- Please Select --</option>
+    <option>Full external clean (Driveway, paths, patio, other)</option>
+    <option>Driveway Clean Only</option>
+    <option>Patio or Path only clean</option>
+    <option>Other</option>
+  </select>
+
+  <label for="date">Preferred Date</label>
+  <input type="date" id="date" name="Preferred Date" required>
+
+  <label for="notes">Additional Notes</label>
+  <textarea id="notes" name="Notes" rows="4"></textarea>
+
+  <button type="submit">Submit Booking Request</button>
+
+  <!-- Simple inline success note (also make a proper /thanks.html for cleaner UX) -->
+  <p id="form-note" style="display:none; margin-top:10px; color:green;">Thanks — request sent!</p>
+</form>
+<script>
+  // keep your existing date logic; this just shows a local success note on redirect-less flows
+  const url = new URL(location.href);
+  if (url.searchParams.get('success') === 'true') {
+    const n = document.getElementById('form-note');
+    if (n) n.style.display = 'block';
+  }
+  // (your existing date min/max script can remain as-is)
+</script>
+
+
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <h2>FAQs</h2>
+
+      <details>
+        <summary>What if there are oil stains or heavy moss?</summary>
+        <div class="est-note" style="margin-top:8px">
+          The instant estimate is for a standard clean. Oil, rust, paint or heavy organic build-up may require extra time or treatments and could incur additional cost after inspection.
+        </div>
+      </details>
+
+      <details>
+        <summary>Do you seal driveways?</summary>
+        <div class="est-note" style="margin-top:8px">
+          No — not at this stage. If you need this service please get in touch to discuss.
+        </div>
+      </details>
+
+      <details>
+        <summary>How much does it cost?</summary>
+        <div class="est-note" style="margin-top:8px">
+          Our minimum charge is $150, with most driveways costing between $150–$350 depending on size and condition. You can use our Instant Estimate tool above for a quick guide.
+        </div>
+      </details>
+
+      <details>
+        <summary>How long does it take?</summary>
+        <div class="est-note" style="margin-top:8px">
+          Most standard driveways take around 1–2 hours from arrival to completion, including pre- and post-treatment.
+        </div>
+      </details>
+
+      <details>
+        <summary>Will the pressure washing damage my driveway or other areas?</summary>
+        <div class="est-note" style="margin-top:8px">
+          No — we use the right pressure and cleaning solutions for your surface type to clean effectively without causing harm.  If you have any concerns, please discuss them with us before going ahead.  We are fully insured should something go wrong. 
+        </div>
+      </details>
+
+      <details>
+        <summary>Do you use chemicals?</summary>
+        <div class="est-note" style="margin-top:8px">
+          We use sodium hypochlorite — the same chlorine found in swimming pools — to effectively kill algae and mould. This is followed by a post-treatment to help slow regrowth. If heavier stains are present, we’ll discuss any additional treatments with you before proceeding.  We also don't have to use any chemicals at your request.  We will check before going ahead. 
+        </div>
+      </details>
+
+      <details>
+        <summary>How soon can I use the area after cleaning?</summary>
+        <div class="est-note" style="margin-top:8px">
+          You can use the area straight away — the surface may still be damp, but it will be safe to walk or drive on
+        </div>
+      </details>
+
+      <details>
+        <summary>Do you work on weekends?</summary>
+        <div class="est-note" style="margin-top:8px">
+          Yes — we can arrange weekend bookings at no extra charge.
+        </div>
+      </details>
+
+      <details>
+        <summary>Do you clean anything other than driveways?</summary>
+        <div class="est-note" style="margin-top:8px">
+          Yes — we can also clean paths, patios, pool surrounds, and most outdoor hard surfaces.
+        </div>
+      </details>
+
+      <details>
+        <summary>What areas do you service?</summary>
+        <div class="est-note" style="margin-top:8px">
+          We cover the Eurobodalla Region, however we can travel if required. If you’re unsure if we come to your location, give us a quick call.
+        </div>
+      </details>
+
+      <details>
+        <summary>What if it rains on my booking day?</summary>
+        <div class="est-note" style="margin-top:8px">
+          Light rain usually isn’t a problem, but for heavy rain or unsafe conditions we’ll reschedule at no extra cost.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2>Contact us</h2>
+      <p class="card">Email: <a href="mailto:happy@johnnybehappy.com.au">happy@johnnybehappy.com.au</a><br>Phone: <a href="tel:0428853726">0428 853 726</a></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div><strong>Johnny Be Happy Pty Ltd</strong><br>
+      <a href="mailto:happy@johnnybehappy.com.au">happy@johnnybehappy.com.au</a><br>
+      0428 853 726</div>
+      <div style="margin-top:10px">ABN: 99679635673<br>ACN: 679635673</div>
+    </div>
+  </footer>
+
+  <!-- JS: estimator + modal + sliders -->
+  <script>
+    // Estimator
+    (function(){
+      const $ = (id)=>document.getElementById(id);
+      const len=$('len'), wid=$('wid'), area=$('area');
+      const totalEl=document.getElementById('estTotal');
+      const msgEl=document.getElementById('estMsg');
+      const RATE=5, MIN_AREA=30, MIN_PRICE=150;
+      const fmt=new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'});
+      function calc(){
+        const L=parseFloat(len?.value)||0, W=parseFloat(wid?.value)||0;
+        const A=+(L*W).toFixed(2);
+        if(area) area.value = A || '';
+        if(!A){ if(totalEl) totalEl.textContent='Estimated Price: —'; if(msgEl) msgEl.textContent=''; return;}
+        const base=A*RATE; let total=base, note='';
+        if(A<MIN_AREA){ total=MIN_PRICE; note=`Minimum charge applies for areas under ${MIN_AREA} m².`;}
+        if(totalEl) totalEl.textContent=`Estimated Price: ${fmt.format(total)}`;
+        if(msgEl) msgEl.textContent=note;
+      }
+      ['input','change'].forEach(ev=>{ len?.addEventListener(ev,calc); wid?.addEventListener(ev,calc); });
+    })();
+
+    // Call modal
+    document.addEventListener('DOMContentLoaded', function () {
+      const modal=document.getElementById('callModal');
+      const openBtn=document.getElementById('callBtn');
+      if(!modal||!openBtn) return;
+      const closeBtn=modal.querySelector('.close');
+      openBtn.addEventListener('click', e=>{ e.preventDefault(); modal.style.display='flex'; });
+      closeBtn?.addEventListener('click', ()=>{ modal.style.display='none'; });
+      window.addEventListener('click', e=>{ if(e.target===modal) modal.style.display='none'; });
+    });
+
+    // Before/After sliders — bind each range to its nearest .ba-wrap via CSS variable
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.ba').forEach(block=>{
+        const wrap=block.querySelector('.ba-wrap');
+        const slider=block.querySelector('.ba-slider');
+        if(!wrap||!slider) return;
+        const set=(v)=>wrap.style.setProperty('--pos', v+'%');
+        set(slider.value);
+        slider.addEventListener('input', e=>set(e.target.value));
+      });
+    });
+  </script>
+</body>
+</html>
